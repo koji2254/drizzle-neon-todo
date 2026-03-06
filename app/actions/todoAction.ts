@@ -13,11 +13,10 @@ export const getData = async () => {
 };
 
 // Add todo
-export const addTodo = async (id: number, text:string, description: string) => {
+export const addTodo = async (id: number, text:string) => {
     await db.insert(todo).values({
         id: id,
         text: text,
-        description: description
     })
 }
 
@@ -41,12 +40,11 @@ export const toggleTodo = async (id: number) => {
 }
 
 // Edit Todo
-export const editTodo = async (id:number, text: string, description: string) => {
+export const editTodo = async (id:number, text: string) => {
     await db
         .update(todo)
         .set({
             text: text,
-            description: description
         })
         .where(eq(todo.id, id))
     
