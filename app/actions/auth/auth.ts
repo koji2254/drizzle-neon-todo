@@ -3,10 +3,12 @@
 import { redirect } from 'next/navigation'
 import { db } from "@/app/db/drizzle"
 import { users } from "@/app/db/schema"
-import { signToken } from '@/lib/auth/jwt'
+import { signToken, verifyToken } from '@/lib/auth/jwt'
 import {  deleteAuthCookie, getCurrentUser, setAuthCookies  } from "@/lib/auth/auth"
 import { hashPassword, comparePassword } from '@/lib/password-utils'
 import { eq } from 'drizzle-orm'
+
+import { sendVerificationEmail, sendPasswordResetEmail } from '@/lib/resend';
 
 // Register
 export async function registerAction(formData: FormData) {
@@ -29,11 +31,10 @@ export async function registerAction(formData: FormData) {
 
     const verifyTokenStr = await signToken({ userId: user.id, email, role });
     
-    // TODO: Actually send the email
-    // await sendVerificationEmail(email, verifyTokenStr);
+    await sendVerificationEmail(email, verifyTokenStr);
 
-    // redirect('/login?message=check-email');
-    redirect('/login');
+    redirect('/auth/login?message=check-email');
+    // redirect('/login');
 }
 
 
@@ -90,4 +91,53 @@ export async function logoutAction() {
   redirect('/auth/login');
 }
 
+
+
+// 2. FORGOT PASSWORD
+export async function forgotPasswordAction(formData: FormData) {
+  const email = formData.get('email') as string;
+
+  // Correct Drizzle Select
+  const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
+  
+  // Security: Always say "If account exists..." even if it doesn't
+  if (!user) return redirect('/login?message=reset-link-sent');
+
+  const resetToken = await signToken({ userId: user.id, email, role: user.role });
+  await sendPasswordResetEmail(email, resetToken);
+  
+  redirect('/login?message=reset-link-sent');
+}
+
+// 3. RESET PASSWORD (Actually updates DB)
+export async function resetPasswordAction(formData: FormData) {
+  const token = formData.get('token') as string;
+  const newPassword = formData.get('password') as string;
+
+  const payload = await verifyToken(token);
+  if (!payload) throw new Error('Invalid or expired token');
+
+  const hashed = await hashPassword(newPassword);
+
+  // Correct Drizzle Update
+  await db.update(users)
+    .set({ password: hashed })
+    .where(eq(users.id, payload.userId));
+
+  redirect('/login?message=password-reset');
+}
+
+
+// 4. VERIFY EMAIL ACTION
+export async function verifyEmailAction(token: string) {
+  const payload = await verifyToken(token);
+  if (!payload) redirect('/login?error=invalid-token');
+
+  // Correct Drizzle Update
+  await db.update(users)
+    .set({ emailVerified: true })
+    .where(eq(users.id, payload.userId));
+
+  redirect('/login?message=verified');
+}
 

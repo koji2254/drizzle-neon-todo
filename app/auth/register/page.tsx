@@ -94,7 +94,7 @@ export default function RegisterPage() {
 
         <p className="text-sm text-center mt-4">
           Already have an account?{" "}
-          <a href="/login" className="text-blue-600 hover:underline">
+          <a href="/auth/login" className="text-blue-600 hover:underline">
             Login
           </a>
         </p>
