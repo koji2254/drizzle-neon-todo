@@ -1,1 +1,0 @@
-ALTER TABLE "todo" ADD COLUMN "number" text NOT NULL;

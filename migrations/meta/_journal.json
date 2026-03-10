@@ -5,43 +5,22 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1772804909011,
-      "tag": "0000_legal_abomination",
+      "when": 1772895647776,
+      "tag": "0000_previous_fenris",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
-      "when": 1772805678907,
-      "tag": "0001_little_star_brand",
+      "when": 1773146558942,
+      "tag": "0001_bumpy_pepper_potts",
       "breakpoints": true
     },
     {
       "idx": 2,
       "version": "7",
-      "when": 1772806376220,
-      "tag": "0002_skinny_weapon_omega",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1772806442989,
-      "tag": "0003_lumpy_mystique",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1772807064329,
-      "tag": "0004_daffy_norman_osborn",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "7",
-      "when": 1772809133290,
-      "tag": "0005_far_the_twelve",
+      "when": 1773146765057,
+      "tag": "0002_cheerful_sasquatch",
       "breakpoints": true
     }
   ]
