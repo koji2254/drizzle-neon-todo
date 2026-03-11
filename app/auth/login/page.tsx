@@ -1,4 +1,5 @@
-import { loginAction } from "@/app/actions/auth/auth"
+import { loginAction, startGoogleOAuthAction } from "@/app/actions/auth/auth"
+import GoogleButton from "@/app/components/google-button"
 import Link from "next/link"
 
 export default function LoginPage() {
@@ -58,6 +59,7 @@ export default function LoginPage() {
           </Link>
         </p>
 
+      <GoogleButton />
       </div>
     </div>
   )

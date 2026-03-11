@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation'
 import { db } from "@/app/db/drizzle"
 import { users } from "@/app/db/schema"
 import { signToken, verifyToken } from '@/lib/auth/jwt'
+// At the top — add this import
+import { startGoogleOAuth } from '@/lib/auth/google';
 import {  deleteAuthCookie, getCurrentUser, setAuthCookies  } from "@/lib/auth/auth"
 import { hashPassword, comparePassword } from '@/lib/password-utils'
 import { eq } from 'drizzle-orm'
@@ -141,3 +143,11 @@ export async function verifyEmailAction(token: string) {
   redirect('/auth/login?message=verified');
 }
 
+
+
+
+// Add this new action (at the bottom)
+export async function startGoogleOAuthAction() {
+  'use server'
+  await startGoogleOAuth();
+}

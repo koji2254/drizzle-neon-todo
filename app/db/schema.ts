@@ -5,9 +5,10 @@ export const roleEnum = pgEnum('role', ['user', 'admin']);
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
   email: text("email").notNull().unique(),
-  password: text("password").notNull(),
+  password: text("password"),
   role: roleEnum("role").default('user').notNull(),
   emailVerified: boolean("email_verified").default(false).notNull(),
+  googleId: text("google_id").unique(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

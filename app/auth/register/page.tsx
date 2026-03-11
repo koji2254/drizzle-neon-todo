@@ -1,8 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { registerAction } from "@/app/actions/auth/auth"
+import { registerAction, startGoogleOAuthAction } from "@/app/actions/auth/auth"
 import Link from "next/link"
+import GoogleButton from "@/app/components/google-button"
 
 export default function RegisterPage() {
   const [role, setRole] = useState("user")
@@ -99,6 +100,8 @@ export default function RegisterPage() {
             Login
           </Link>
         </p>
+
+      <GoogleButton />
       </div>
     </div>
   )
