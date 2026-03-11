@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { registerAction } from "@/app/actions/auth/auth"
+import Link from "next/link"
 
 export default function RegisterPage() {
   const [role, setRole] = useState("user")
@@ -94,9 +95,9 @@ export default function RegisterPage() {
 
         <p className="text-sm text-center mt-4">
           Already have an account?{" "}
-          <a href="/auth/login" className="text-blue-600 hover:underline">
+          <Link href="/auth/login" className="text-blue-600 hover:underline">
             Login
-          </a>
+          </Link>
         </p>
       </div>
     </div>

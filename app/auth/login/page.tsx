@@ -1,4 +1,5 @@
 import { loginAction } from "@/app/actions/auth/auth"
+import Link from "next/link"
 
 export default function LoginPage() {
   return (
@@ -46,9 +47,9 @@ export default function LoginPage() {
 
         <p className="text-sm text-center mt-4">
           Don't have an account?{" "}
-          <a href="/auth/register" className="text-green-600 hover:underline">
+          <Link href="/auth/register" className="text-green-600 hover:underline">
             Register
-          </a>
+          </Link>
         </p>
 
       </div>

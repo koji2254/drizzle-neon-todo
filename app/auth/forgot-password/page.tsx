@@ -1,4 +1,4 @@
-// import { forgotPasswordAction } from "@/PP/actions/auth/";
+import { forgotPasswordAction } from "@/app/actions/auth/auth";
 
 export default function ForgotPasswordPage() {
   return (
