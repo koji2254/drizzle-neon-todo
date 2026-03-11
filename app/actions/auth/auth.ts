@@ -138,6 +138,6 @@ export async function verifyEmailAction(token: string) {
     .set({ emailVerified: true })
     .where(eq(users.id, payload.userId));
 
-  redirect('/login?message=verified');
+  redirect('/auth/login?message=verified');
 }
 

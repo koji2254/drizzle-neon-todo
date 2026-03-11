@@ -10,7 +10,7 @@ const FROM_EMAIL = process.env.FROM_EMAIL || 'koji@mailing.arqademy.com.ng';
  * Send email verification link
  */
 export async function sendVerificationEmail(to: string, token: string) {
-  const verificationLink = `${APP_URL}/verify-email?token=${token}`;
+  const verificationLink = `${APP_URL}/auth/verify-email?token=${token}`;
 
   const { data, error } = await resend.emails.send({
     from: `Your App <${FROM_EMAIL}>`,
