@@ -101,12 +101,12 @@ export async function forgotPasswordAction(formData: FormData) {
   const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
   
   // Security: Always say "If account exists..." even if it doesn't
-  if (!user) return redirect('/login?message=reset-link-sent');
+  if (!user) return redirect('/auth/login?message=reset-link-sent');
 
   const resetToken = await signToken({ userId: user.id, email, role: user.role });
   await sendPasswordResetEmail(email, resetToken);
   
-  redirect('/login?message=reset-link-sent');
+  redirect('/auth/login?message=reset-link-sent');
 }
 
 // 3. RESET PASSWORD (Actually updates DB)
@@ -124,7 +124,7 @@ export async function resetPasswordAction(formData: FormData) {
     .set({ password: hashed })
     .where(eq(users.id, payload.userId));
 
-  redirect('/login?message=password-reset');
+  redirect('/auth/login?message=password-reset');
 }
 
 

@@ -50,7 +50,7 @@ export async function sendVerificationEmail(to: string, token: string) {
  * Send password reset link
  */
 export async function sendPasswordResetEmail(to: string, token: string) {
-  const resetLink = `${APP_URL}/reset-password?token=${token}`;
+  const resetLink = `${APP_URL}/auth/reset-password?token=${token}`;
 
   const { data, error } = await resend.emails.send({
     from: `Your App <${FROM_EMAIL}>`,

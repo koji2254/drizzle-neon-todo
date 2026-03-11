@@ -51,6 +51,12 @@ export default function LoginPage() {
             Register
           </Link>
         </p>
+        <p className="text-sm text-center mt-4">
+          Forgot password?{" "}
+          <Link href="/auth/forgot-password" className="text-green-600 hover:underline">
+            Reset
+          </Link>
+        </p>
 
       </div>
     </div>
